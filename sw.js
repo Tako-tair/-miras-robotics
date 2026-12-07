@@ -1,5 +1,5 @@
 /* Miras 2.8: offline support. Change VERSION after every update of the site. */
-const VERSION = 'miras28-v22';
+const VERSION = 'miras28-v23';
 const CORE = ['./', './index.html', './team.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './og-image.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -11,7 +11,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.hostname.endsWith('open-meteo.com') || url.hostname.endsWith('formspree.io')) return; /* live data: always from the network */
+  if (url.hostname.endsWith('open-meteo.com')) return; /* live data: always from the network */
   if (req.mode === 'navigate') { /* pages: fresh copy when online, saved copy of the same page when offline */
     e.respondWith(fetch(req).then(res => {
       if (res.ok && url.origin === location.origin) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
