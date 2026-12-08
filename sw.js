@@ -1,5 +1,5 @@
 /* Miras 2.8: offline support. Change VERSION after every update of the site. */
-const VERSION = 'miras28-v24';
+const VERSION = 'miras28-v25';
 const CORE = ['./', './index.html', './team.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './og-image.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
