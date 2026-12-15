@@ -17,9 +17,9 @@ import * as acorn from './vendor/acorn.mjs';
 /* ---------------------------------------------------------------- settings */
 // Blocks that need the full-access code. Everything else stays open.
 export const LOCKED = new Set([
-  // Движение: дуги, «пока не», блоки «со своей скоростью»
-  's_arc', 's_arc_len', 's_arc_to', 's_until',
-  'r_straight', 'r_straight_time', 'r_turn', 'r_turn_to', 'r_arc', 'r_arc_len', 'r_arc_to', 'r_until', 'r_steer', 'r_start',
+  // Движение: дуги, «пока не», «до упора», блоки «со своей скоростью»
+  's_arc', 's_arc_len', 's_arc_to', 's_until', 's_bump',
+  'r_straight', 'r_straight_time', 'r_turn', 'r_turn_to', 'r_arc', 'r_arc_len', 'r_arc_to', 'r_until', 'r_steer', 'r_start', 'r_bump',
   // Курс: выравнивание о бортик
   'r_wall',
   // Линия: весь раздел
